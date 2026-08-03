@@ -1,0 +1,5 @@
+path: E:/ee/maixcam2_steel_ball/datasets/user_steelball_v8
+train: images/train
+val: images/val
+names:
+  0: steel_ball

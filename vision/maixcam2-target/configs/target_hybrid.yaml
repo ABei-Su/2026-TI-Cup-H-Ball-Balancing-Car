@@ -1,0 +1,9 @@
+path: ..
+train:
+  - datasets/target_synth/images/train
+  - datasets/target_real/images/train
+val:
+  - datasets/target_real/images/val
+
+names:
+  0: target

@@ -1,0 +1,75 @@
+# IDE and local agent metadata
+.idea/
+.vscode/
+.theia/
+.settings/
+.codegraph/
+.codex/
+AGENTS.md
+*.plist
+
+# CCS and embedded build output
+Debug/
+Release/
+.standalone_build/
+build/
+generated/
+standalone_generated/
+*.o
+*.obj
+*.out
+*.elf
+*.hex
+*.bin
+*.map
+*.d
+*.idx
+*.opt
+*.genlibs
+*.dot
+*.i1
+*.i2
+*.i3
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Training data, runs and model artifacts
+datasets/
+runs/
+artifacts/
+tests/predictions/
+*.pt
+*.pth
+*.onnx
+*.axmodel
+*.engine
+*.tflite
+*.ncnn
+
+# Large media and archives
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# Logs, temporary files and operating-system metadata
+logs/
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,23 @@
+# CCS build output
+Debug/
+Release/
+
+# Compiler and linker intermediate files
+*.o
+*.obj
+*.d
+*.map
+*.i1
+*.i2
+*.i3
+
+# Local logs and temporary files
+*.log
+*.tmp
+*.bak
+*~
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+desktop.ini

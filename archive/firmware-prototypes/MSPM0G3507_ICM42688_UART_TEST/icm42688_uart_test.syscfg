@@ -1,0 +1,57 @@
+/**
+ * @cliArgs --device MSPM0G350X --part Default --package LQFP-64(PM) --product mspm0_sdk@2.02.00.05
+ * @v2CliArgs --device MSPM0G3507 --package LQFP-64(PM) --product mspm0_sdk@2.02.00.05
+ * @versions {tool:1.21.1+3772}
+ */
+const UART = scripting.addModule('/ti/driverlib/UART', {}, false);
+const DebugUART = UART.addInstance();
+const I2C = scripting.addModule('/ti/driverlib/I2C', {}, false);
+const ImuI2C = I2C.addInstance();
+const TIMER = scripting.addModule('/ti/driverlib/TIMER', {}, false);
+const TickTimer = TIMER.addInstance();
+const SYSCTL = scripting.addModule('/ti/driverlib/SYSCTL');
+const Board = scripting.addModule('/ti/driverlib/Board', {}, false);
+const ProjectConfig = scripting.addModule('/ti/project_config/ProjectConfig', {}, false);
+
+DebugUART.$name = 'DEBUG_UART';
+DebugUART.profile = 'CUSTOM';
+DebugUART.uartClkSrc = 'BUSCLK';
+DebugUART.targetBaudRate = 115200;
+DebugUART.ovsRate = '16';
+DebugUART.wordLength = '8_BITS';
+DebugUART.parity = 'NONE';
+DebugUART.stopBits = 'ONE';
+DebugUART.flowControl = 'NONE';
+DebugUART.enableFIFO = true;
+DebugUART.rxFifoThreshold = 'DL_UART_RX_FIFO_LEVEL_ONE_ENTRY';
+DebugUART.enabledInterrupts = ['RX'];
+DebugUART.peripheral.$assign = 'UART0';
+DebugUART.peripheral.txPin.$assign = 'PA10';
+DebugUART.peripheral.rxPin.$assign = 'PA11';
+
+/* I2C0 reserves the verified PA0/PA1 IOMUX names. The driver switches these
+ * pins to open-drain-style GPIO software I2C after SYSCFG_DL_init(). */
+ImuI2C.$name = 'ICM42688_I2C';
+ImuI2C.basicEnableController = true;
+ImuI2C.basicControllerBusSpeed = 100000;
+ImuI2C.advAnalogGlitchFilter = 'DISABLED';
+ImuI2C.peripheral.$assign = 'I2C0';
+ImuI2C.peripheral.sdaPin.$assign = 'PA0';
+ImuI2C.peripheral.sclPin.$assign = 'PA1';
+ImuI2C.sdaPinConfig.enableConfig = true;
+ImuI2C.sclPinConfig.enableConfig = true;
+
+TickTimer.$name = 'TICK_TIMER';
+TickTimer.timerClkPrescale = 32;
+TickTimer.timerMode = 'PERIODIC';
+TickTimer.timerPeriod = '1 ms';
+TickTimer.timerStartTimer = true;
+TickTimer.interrupts = ['ZERO'];
+TickTimer.peripheral.$assign = 'TIMG0';
+
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.clockTreeEn = true;
+Board.peripheral.$assign = 'DEBUGSS';
+Board.peripheral.swclkPin.$assign = 'PA20';
+Board.peripheral.swdioPin.$assign = 'PA19';
+ProjectConfig.migrationCondition = true;

@@ -1,0 +1,123 @@
+/**
+ * @cliArgs --device MSPM0G350X --part Default --package LQFP-64(PM) --product mspm0_sdk@2.02.00.05
+ * @v2CliArgs --device MSPM0G3507 --package LQFP-64(PM) --product mspm0_sdk@2.02.00.05
+ * @versions {tool:1.21.1+3772}
+ */
+const GPIO = scripting.addModule('/ti/driverlib/GPIO', {}, false);
+const MotorGPIO = GPIO.addInstance();
+const EncoderA = GPIO.addInstance();
+const EncoderB = GPIO.addInstance();
+const PWM = scripting.addModule('/ti/driverlib/PWM', {}, false);
+const MotorPWM = PWM.addInstance();
+const TIMER = scripting.addModule('/ti/driverlib/TIMER', {}, false);
+const ControlTimer = TIMER.addInstance();
+const UART = scripting.addModule('/ti/driverlib/UART', {}, false);
+const CarLinkUART = UART.addInstance();
+const I2C = scripting.addModule('/ti/driverlib/I2C', {}, false);
+const JY61PI2C = I2C.addInstance();
+const SYSCTL = scripting.addModule('/ti/driverlib/SYSCTL');
+const Board = scripting.addModule('/ti/driverlib/Board', {}, false);
+const ProjectConfig = scripting.addModule('/ti/project_config/ProjectConfig', {}, false);
+
+MotorGPIO.$name = 'MOTOR_GPIO';
+MotorGPIO.port = 'PORTB';
+MotorGPIO.associatedPins.create(5);
+MotorGPIO.associatedPins[0].$name = 'AIN1';
+MotorGPIO.associatedPins[0].pin.$assign = 'PB12';
+MotorGPIO.associatedPins[1].$name = 'AIN2';
+MotorGPIO.associatedPins[1].pin.$assign = 'PB13';
+MotorGPIO.associatedPins[2].$name = 'STBY';
+MotorGPIO.associatedPins[2].pin.$assign = 'PB15';
+MotorGPIO.associatedPins[3].$name = 'BIN1';
+MotorGPIO.associatedPins[3].pin.$assign = 'PB16';
+MotorGPIO.associatedPins[4].$name = 'BIN2';
+MotorGPIO.associatedPins[4].pin.$assign = 'PB23';
+
+EncoderA.$name = 'ENCODER_A';
+EncoderA.port = 'PORTA';
+EncoderA.associatedPins.create(2);
+EncoderA.associatedPins[0].$name = 'E1A';
+EncoderA.associatedPins[0].direction = 'INPUT';
+EncoderA.associatedPins[0].internalResistor = 'PULL_UP';
+EncoderA.associatedPins[0].polarity = 'RISE';
+EncoderA.associatedPins[0].interruptEn = true;
+EncoderA.associatedPins[0].interruptPriority = '0';
+EncoderA.associatedPins[0].pin.$assign = 'PA25';
+EncoderA.associatedPins[1].$name = 'E1B';
+EncoderA.associatedPins[1].direction = 'INPUT';
+EncoderA.associatedPins[1].internalResistor = 'PULL_UP';
+EncoderA.associatedPins[1].polarity = 'RISE';
+EncoderA.associatedPins[1].interruptEn = true;
+EncoderA.associatedPins[1].interruptPriority = '0';
+EncoderA.associatedPins[1].pin.$assign = 'PA26';
+
+EncoderB.$name = 'ENCODER_B';
+EncoderB.port = 'PORTB';
+EncoderB.associatedPins.create(2);
+EncoderB.associatedPins[0].$name = 'E2A';
+EncoderB.associatedPins[0].direction = 'INPUT';
+EncoderB.associatedPins[0].internalResistor = 'PULL_UP';
+EncoderB.associatedPins[0].polarity = 'RISE';
+EncoderB.associatedPins[0].interruptEn = true;
+EncoderB.associatedPins[0].interruptPriority = '0';
+EncoderB.associatedPins[0].pin.$assign = 'PB20';
+EncoderB.associatedPins[1].$name = 'E2B';
+EncoderB.associatedPins[1].direction = 'INPUT';
+EncoderB.associatedPins[1].internalResistor = 'PULL_UP';
+EncoderB.associatedPins[1].polarity = 'RISE';
+EncoderB.associatedPins[1].interruptEn = true;
+EncoderB.associatedPins[1].interruptPriority = '0';
+EncoderB.associatedPins[1].pin.$assign = 'PB24';
+/* PWM_TIMER */
+MotorPWM.$name = 'MOTOR_PWM';
+MotorPWM.timerStartTimer = true;
+MotorPWM.pwmMode = 'EDGE_ALIGN_UP';
+MotorPWM.timerCount = 3200;
+MotorPWM.peripheral.$assign = 'TIMA1';
+MotorPWM.peripheral.ccp0Pin.$assign = 'PB2';
+MotorPWM.peripheral.ccp1Pin.$assign = 'PB3';
+MotorPWM.PWM_CHANNEL_0.$name = 'LEFT_PWM';
+MotorPWM.PWM_CHANNEL_1.$name = 'RIGHT_PWM';
+
+ControlTimer.$name = 'CONTROL_TIMER';
+ControlTimer.timerClkPrescale = 32;
+ControlTimer.timerMode = 'PERIODIC';
+ControlTimer.timerPeriod = '5 ms';
+ControlTimer.timerStartTimer = true;
+ControlTimer.interrupts = ['ZERO'];
+ControlTimer.peripheral.$assign = 'TIMG0';
+
+CarLinkUART.$name = 'CAR_LINK_UART';
+CarLinkUART.profile = 'CUSTOM';
+CarLinkUART.uartClkSrc = 'BUSCLK';
+CarLinkUART.targetBaudRate = 115200;
+CarLinkUART.ovsRate = '16';
+CarLinkUART.wordLength = '8_BITS';
+CarLinkUART.parity = 'NONE';
+CarLinkUART.stopBits = 'ONE';
+CarLinkUART.flowControl = 'NONE';
+CarLinkUART.enableFIFO = true;
+CarLinkUART.rxFifoThreshold = 'DL_UART_RX_FIFO_LEVEL_ONE_ENTRY';
+CarLinkUART.enableInternalLoopback = false;
+CarLinkUART.enabledInterrupts = ['RX'];
+CarLinkUART.interruptPriority = '1';
+CarLinkUART.peripheral.$assign = 'UART0';
+CarLinkUART.peripheral.txPin.$assign = 'PA10';
+CarLinkUART.peripheral.rxPin.$assign = 'PA11';
+
+JY61PI2C.$name = 'JY61P_I2C';
+JY61PI2C.basicEnableController = true;
+JY61PI2C.basicControllerBusSpeed = 100000;
+JY61PI2C.advAnalogGlitchFilter = 'DISABLED';
+JY61PI2C.peripheral.$assign = 'I2C0';
+JY61PI2C.peripheral.sdaPin.$assign = 'PA0';
+JY61PI2C.peripheral.sclPin.$assign = 'PA1';
+JY61PI2C.sdaPinConfig.enableConfig = true;
+JY61PI2C.sclPinConfig.enableConfig = true;
+
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.clockTreeEn = true;
+Board.peripheral.$assign = 'DEBUGSS';
+Board.peripheral.swclkPin.$assign = 'PA20';
+Board.peripheral.swdioPin.$assign = 'PA19';
+ProjectConfig.migrationCondition = true;

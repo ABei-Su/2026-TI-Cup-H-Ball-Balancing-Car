@@ -1,0 +1,35 @@
+/**
+ * @cliArgs --device "MSPM0G350X" --part "Default" --package "LQFP-64(PM)" --product "mspm0_sdk@2.02.00.05"
+ * @v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)" --product "mspm0_sdk@2.02.00.05"
+ * @versions {"tool":"1.21.1+3772"}
+ */
+const UART = scripting.addModule("/ti/driverlib/UART", {}, false);
+const BenchUART = UART.addInstance();
+const SYSCTL = scripting.addModule("/ti/driverlib/SYSCTL");
+const Board = scripting.addModule("/ti/driverlib/Board", {}, false);
+const ProjectConfig = scripting.addModule("/ti/project_config/ProjectConfig", {}, false);
+
+BenchUART.$name = "BENCH_UART";
+BenchUART.profile = "CUSTOM";
+BenchUART.uartClkSrc = "BUSCLK";
+BenchUART.targetBaudRate = 115200;
+BenchUART.ovsRate = "16";
+BenchUART.wordLength = "8_BITS";
+BenchUART.parity = "NONE";
+BenchUART.stopBits = "ONE";
+BenchUART.flowControl = "NONE";
+BenchUART.enableFIFO = true;
+BenchUART.rxFifoThreshold = "DL_UART_RX_FIFO_LEVEL_ONE_ENTRY";
+BenchUART.enableInternalLoopback = false;
+BenchUART.enabledInterrupts = ["RX"];
+BenchUART.interruptPriority = "1";
+BenchUART.peripheral.$assign = "UART0";
+BenchUART.peripheral.txPin.$assign = "PA10";
+BenchUART.peripheral.rxPin.$assign = "PA11";
+
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.clockTreeEn = true;
+Board.peripheral.$assign = "DEBUGSS";
+Board.peripheral.swclkPin.$assign = "PA20";
+Board.peripheral.swdioPin.$assign = "PA19";
+ProjectConfig.migrationCondition = true;
