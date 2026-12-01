@@ -2,8 +2,8 @@ from pathlib import Path
 import sys
 import unittest
 
-DEPLOY = Path(__file__).resolve().parents[1] / "deploy_maixcam2_v15"
-sys.path.insert(0, str(DEPLOY))
+RUNTIME = Path(__file__).resolve().parents[1] / "runtime"
+sys.path.insert(0, str(RUNTIME))
 from control_core import MultiBallTracker, TargetTracker
 
 
