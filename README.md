@@ -1,6 +1,10 @@
-# 2026 TI 杯 H 题：车载平衡滚球运动控制系统
+![Ball Balancing · TI CUP 2026   /   H](.github/overview.svg)
 
-本仓库公开 2026 年 TI 杯大学生电子设计竞赛 H 题“车载平衡滚球运动控制系统”的原创程序。系统由 MSPM0G3507 底盘控制器和 MaixCAM2 视觉端协同完成循迹、里程分段、定点停车、钢球检测及状态通信。
+# 2026 TI 杯 H 题 · 车载平衡滚球运动控制系统
+
+MSPM0G3507 控制小车循迹、分段行驶和停车，MaixCAM2 负责识别钢球。底盘每 5 ms 更新一次控制量。
+
+**[底盘工程](firmware/mspm0g3507-chassis-final/)　 · 　[视觉运行代码](vision/maixcam2-steel-ball/runtime/)　 · 　[开源范围](docs/REPOSITORY_SCOPE.md)**
 
 > 这是针对实车硬件标定的竞赛工程。烧录前请核对引脚、电机方向、编码器极性、供电和急停条件，并在架空车轮的情况下完成首次测试。
 
@@ -58,9 +62,10 @@ firmware/mspm0g3507-chassis-final
 - TI SysConfig
 - Code Composer Studio，或 CCS 附带的 GNU Make
 
-可以直接用 CCS 导入 `.project`，也可以覆盖 Makefile 中的工具路径：
+用 CCS 导入[最终版工程](firmware/mspm0g3507-chassis-final/.project)。命令行构建时，从仓库根目录进入下方目录，按本机安装位置修改工具路径。
 
 ```powershell
+Set-Location .\firmware\mspm0g3507-chassis-final
 gmake clean
 gmake -j8 all `
   MSPM0_SDK_INSTALL_DIR="C:/ti/mspm0_sdk_2_02_00_05" `

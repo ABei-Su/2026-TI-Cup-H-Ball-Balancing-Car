@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 232" role="img" aria-label="Ball Balancing">
+<title>Ball Balancing</title>
+<style>:root{--bg:#0c1928;--ink:#f5f8fc;--accent:#FFAC63}
+.bg,.face{fill:var(--bg,#0c1928)} .accent,.solid{fill:var(--accent,#FFAC63)} .line{stroke:var(--accent,#FFAC63)} .title{fill:var(--ink,#f5f8fc)}</style>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" class="accent" opacity=".23"/></pattern></defs>
+<rect width="1100" height="232" rx="20" class="bg"/>
+<rect x="610" y="12" width="472" height="208" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif"><rect x="49" y="43" width="26" height="4" class="accent"/>
+<text x="90" y="51" class="accent" font-size="16" font-weight="bold" letter-spacing="3">MOTION CONTROL</text>
+<text x="46" y="135" class="title" font-weight="bold" font-size="68" letter-spacing="-2">Ball Balancing</text>
+<text x="50" y="188" class="accent" font-family="Consolas,monospace" font-size="21" letter-spacing="1.5">TI CUP 2026   /   H</text></g>
+<g transform="translate(847 116)" fill="none" class="line" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M-166 52H-88Q-44 52 -44 6V-6Q-44 -52 2 -52H154" stroke-width="20" opacity=".22"/><path d="M-166 52H-88Q-44 52 -44 6V-6Q-44 -52 2 -52H154" stroke-dasharray="8 9"/><rect x="42" y="-79" width="76" height="54" rx="12"/><circle cx="80" cy="-52" r="17" /><circle cx="80" cy="-52" r="6" class="solid"/><circle cx="-163" cy="52" r="6" class="solid"/></g></svg>
